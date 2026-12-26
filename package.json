@@ -1,0 +1,10 @@
+{
+  "name": "cueshift",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local SRT timing engine and the CueShift app for MUYAN",
+  "type": "module",
+  "exports": "./src/cue-engine.mjs",
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=22" }
+}

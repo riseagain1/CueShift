@@ -1,0 +1,52 @@
+[![CueShift · 让第一句字幕提前 500 毫秒，从 1.200 秒移到 0.700 秒](docs/timing.svg)](https://muyanlabs.com/products/muyan/)
+
+# 对轴 · CueShift
+
+**[打开 MUYAN](https://muyanlabs.com/products/muyan/)　·　[试用网页版](https://muyanlabs.com/products/muyan/#cueshift)　·　[English](README.en.md)**
+
+「人都跑出画面了，字幕才说『跑吧』。」
+
+把 SRT 发给对轴，告诉它晚了多久。整部片慢半秒，就让每句都提前半秒。如果片头刚好，片尾却越差越远，只需对准首尾两次开口的时间。
+
+## 在自己的 AI 里用
+
+1. 从 [MUYAN](https://muyanlabs.com/products/muyan/) 保存入口卡原图，发给能读图、能打开公开文件的 AI。
+2. 看到菜单，发 **`/对轴`** 或 **`/CueShift`**。等它询问字幕，再上传 UTF-8 的 SRT 文件或粘贴原文。手头没有字幕，可以用[这四句对白](examples/ferry.srt)。
+3. 试试「全部提前半秒」。第一句应该从 `00:00:01,200` 移到 `00:00:00,700`。核对后说「导出 SRT」。
+
+| 遇到什么 | 可以这样说 |
+| --- | --- |
+| 只有中间两句太早 | 第 2 到 3 句推迟 200 毫秒 |
+| 越到片尾偏得越多 | 校准 00:00:00,700 00:00:06,640 |
+| 想核对修改 | 查看 2-3 |
+| 想退回一步 | 撤销 |
+| 交给网页播放器 | 导出 VTT |
+
+`/沐衍` 回到菜单，`/继续体验` 回到这次对话中的应用。读不到入口卡时，可将 [MUYAN 离线包](https://raw.githubusercontent.com/riseagain1/MUYAN/main/travel.json)交给支持文件的 AI，再发 `/对轴`。AI 如果没读到完整规则，请改用网页或本地工具。
+
+**有私密台词？** 发进对话的字幕会交给你选用的 AI 处理。网页在浏览器内完成调时，下面的命令行工具也能离线使用。对轴只需要字幕，视频可以留在本机。
+
+## 用本地工具复核
+
+下载仓库，在根目录用 Node.js 22 或更新版本运行。没有第三方依赖。
+
+```sh
+node cli.mjs examples/ferry.srt "全部提前半秒" --preview
+node cli.mjs examples/ferry.srt "第 2 到 3 句推迟 200 毫秒" -o cut.srt
+node cli.mjs examples/ferry.srt "校准 00:00:00,700 00:00:06,640" -o synced.vtt
+node --test
+```
+
+三次操作各自读取原稿。最后一条调时命令以**首句和末句的开始时间**为准。比对[原始字幕](examples/ferry.srt)与[校正结果](examples/ferry.synced.vtt)，中间两句也会按比例移动。文件已存在时工具会停止，避免覆盖。
+
+| 运行方式 | 支持范围 |
+| --- | --- |
+| MUYAN 里的对轴 | AI 按[应用原件](releases/1.0.0/cueshift.yan.json)理解自然语言，接受字幕文本。附件、计算精度、长稿处理和上下文保留取决于 AI。 |
+| [网页版](https://muyanlabs.com/products/muyan/#cueshift) | 按示例句式调时、校正漂移、预览、撤销和导出，输入上限 2 MiB。 |
+| [命令行](cli.mjs)与 [JavaScript 模块](src/cue-engine.mjs) | 确定的句式与整数毫秒计算，可在本机批量处理或接入剪辑流程。 |
+
+## 开发
+
+[接口与输入约定](docs/engine.md) · [MUYAN 入口协议](https://github.com/riseagain1/MUYAN/blob/main/docs/entry.md) · [应用格式](https://github.com/riseagain1/MUYAN/blob/main/docs/yan-0.1.md)
+
+对轴是 [Muyan Labs](https://muyanlabs.com/) 的 MUYAN 应用。参考实现、测试、示例和开发文档采用 [MIT 许可](LICENSE)。已发布的应用原件保留原有条款。品牌、商标和卡面美术不在授权范围内。
