@@ -13,9 +13,9 @@ const releases = [
   { locale: 'en', guide: 'README.en.md', app: 'cueshift-en', command: '/CueShift', resume: '/Resume' }
 ];
 
-function launchRequest(png) {
+function launchRequest(png, height = 2080) {
   assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
-  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1664, 2080]);
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1664, height]);
   const text = [];
   for (let offset = 8; offset < png.length;) {
     const size = png.readUInt32BE(offset);
@@ -47,7 +47,8 @@ test('the legacy print retains its single-code launch and original request', () 
 });
 
 for (const { locale, guide, app, command, resume } of releases) {
-  const card = `cards/cueshift-${locale}.png`;
+  const previous = `cards/cueshift-${locale}.png`;
+  const card = `cards/cueshift-06-${locale}.png`;
   const route = raw + `MUYAN/main/${locale}/cue.json`;
   const download = raw + 'CueShift/main/' + card;
 
@@ -57,14 +58,25 @@ for (const { locale, guide, app, command, resume } of releases) {
     for (const required of [
       `href="${download}"><img src="${card}"`, route, command, resume,
       `releases/1.0.0/${app}.yan.json`, `https://muyanlabs.com${prefix}/products/muyan/#cueshift`,
+      `https://muyanlabs.com${prefix}/products/muyan/#launcher`, `](${previous})`,
+      raw + `MUYAN/main/${locale}/travel.json`,
       ...releases.filter(item => item.guide !== guide).map(item => `](${item.guide})`),
       raw + 'CueShift/main/cards/cueshift.png', legacy
     ]) assert.ok(text.includes(required), `${guide} missing ${required}`);
+    assert.ok(text.indexOf(download) < text.indexOf(previous));
     assert.ok(text.indexOf(download) < text.indexOf('cards/cueshift.png'));
+    const textLaunch = text.match(/```text\n([^\n]+)\n([^\n]+)\n```/);
+    assert.ok(textLaunch, 'Expected a copyable two-line launch instruction');
+    assert.ok(textLaunch[1].includes('/CueShift'));
+    assert.equal(textLaunch[2], route);
   });
 
-  test(`${card} contains one short launch request for ${locale} and no app payload`, () => {
-    const request = launchRequest(read(card));
+  test(`${previous} contains one short launch request for ${locale} and no app payload`, () => {
+    const request = launchRequest(read(previous));
     assert.deepEqual(request.match(/https?:\/\/[a-z0-9._~:/?#=-]*[a-z0-9]/gi), [route]);
+  });
+
+  test(`${card} retains the verified ${locale} launch request on the taller 06 print`, () => {
+    assert.equal(launchRequest(read(card), 2400), launchRequest(read(previous)));
   });
 }

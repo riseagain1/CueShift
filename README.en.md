@@ -1,6 +1,6 @@
 # CueShift
 
-**[Save the English card](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-en.png) · [Try in your browser](https://muyanlabs.com/en/products/muyan/#cueshift) · [简体中文](README.md) · [繁體中文](README.hk.md)**
+**[Save the English card](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-06-en.png) · [Try in your browser](https://muyanlabs.com/en/products/muyan/#cueshift) · [简体中文](README.md) · [繁體中文](README.hk.md)**
 
 By the time the caption says “Run!”, the actors are already off screen.
 
@@ -8,9 +8,9 @@ Give CueShift an SRT file and tell it how late the captions are. If they get fur
 
 ## In your AI
 
-<a href="https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-en.png"><img src="cards/cueshift-en.png" alt="CueShift launch card with a ferry and one QR code for MUYAN" width="240" height="300"></a>
+<a href="https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-06-en.png"><img src="cards/cueshift-06-en.png" alt="CueShift launch card with a ferry and one QR code for MUYAN" width="312" height="450"></a>
 
-1. Send [this original PNG](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-en.png) to an AI that can read QR codes and follow web links. [MUYAN](https://muyanlabs.com/en/products/muyan/) opens CueShift. The first message is in English and asks for your SRT file.
+1. Send the [full-size CueShift 06 PNG](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-06-en.png) to an AI that can read QR codes and open public links. Once [MUYAN](https://muyanlabs.com/en/products/muyan/) loads CueShift, it asks for your subtitles in English.
 2. Attach a UTF-8 SRT file or paste the text. Try [four lines from the last ferry](examples/ferry.srt).
 3. Say “Move every line half a second earlier.” The first cue should now start at `00:00:00,700` instead of `00:00:01,200`. Check the result and ask for an SRT export.
 
@@ -24,7 +24,16 @@ Give CueShift an SRT file and tell it how late the captions are. If they get fur
 
 Use the [Simplified Chinese](README.md) or [Traditional Chinese](README.hk.md) card to change the conversation language. Try the same bilingual sample with any card. The English and Chinese dialogue stays intact when the timing changes.
 
-If you see the MUYAN menu, send `/CueShift`. Use `/MUYAN` for the menu and `/Resume` to return to this edit. If your AI can’t scan the code, send it the [English launch link](https://raw.githubusercontent.com/riseagain1/MUYAN/main/en/cue.json). If it can’t open links, use the [browser editor](https://muyanlabs.com/en/products/muyan/#cueshift) or the CLI below.
+If you see the MUYAN menu, send `/CueShift`. Use `/MUYAN` for the menu and `/Resume` to return to this edit.
+
+If your AI only describes the picture or can’t scan the code, [choose CueShift on the website](https://muyanlabs.com/en/products/muyan/#launcher). Expand the text option for that card and select **Copy instructions**. You can also send both lines below in one message.
+
+```text
+Read the MUYAN file below and open /CueShift. Ask me in English for an SRT file or the subtitle text. Tell me if you can’t read the complete file.
+https://raw.githubusercontent.com/riseagain1/MUYAN/main/en/cue.json
+```
+
+If your AI can read attachments but can’t open links, download the [English offline bundle](https://raw.githubusercontent.com/riseagain1/MUYAN/main/en/travel.json) and send it with `/CueShift`. You can also use the [browser editor](https://muyanlabs.com/en/products/muyan/#cueshift) or the CLI below.
 
 **Private footage?** The AI you choose receives any subtitles you send it. You can keep the captions on your device using the browser editor or the offline CLI. You never need to upload the video.
 
@@ -51,7 +60,9 @@ Each command reads the original file. The last edit uses the **starts** of the f
 
 ## Development
 
-The single QR code on the [English card](cards/cueshift-en.png) points to `https://raw.githubusercontent.com/riseagain1/MUYAN/main/en/cue.json`. The PNG’s `MUYAN_LAUNCH` field contains only a short request with the same URL. MUYAN loads the [English CueShift 1.0.0 rules](releases/1.0.0/cueshift-en.yan.json) online. The card contains no rules, subtitles or chat history.
+The single QR code on the [English card](cards/cueshift-06-en.png) points to `https://raw.githubusercontent.com/riseagain1/MUYAN/main/en/cue.json`. The PNG’s `MUYAN_LAUNCH` field contains only a short request with the same URL. MUYAN loads the [English CueShift 1.0.0 rules](releases/1.0.0/cueshift-en.yan.json) online. The card contains no rules, subtitles or chat history.
+
+The [previous English card](cards/cueshift-en.png) still uses the same English launch link.
 
 The [original card](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift.png) keeps its legacy route `https://raw.githubusercontent.com/riseagain1/MUYAN/main/start.json#/CueShift`.
 

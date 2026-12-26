@@ -1,6 +1,6 @@
 # 对轴 · CueShift
 
-**[保存简体中文启动卡](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-zh.png)　·　[试用网页版](https://muyanlabs.com/products/muyan/#cueshift)　·　[繁體中文](README.hk.md)　·　[English](README.en.md)**
+**[保存简体中文启动卡](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-06-zh.png)　·　[试用网页版](https://muyanlabs.com/products/muyan/#cueshift)　·　[繁體中文](README.hk.md)　·　[English](README.en.md)**
 
 「人都跑出画面了，字幕才说『跑吧』。」
 
@@ -8,9 +8,9 @@
 
 ## 在自己的 AI 里用
 
-<a href="https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-zh.png"><img src="cards/cueshift-zh.png" alt="对轴启动卡，配有一艘渡轮和一枚直达对轴的二维码" width="240" height="300"></a>
+<a href="https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-06-zh.png"><img src="cards/cueshift-06-zh.png" alt="对轴启动卡，配有一艘渡轮和一枚直达对轴的二维码" width="312" height="450"></a>
 
-1. 将[这张 PNG 原图](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-zh.png)发给能读二维码、能打开公开链接的 AI。[MUYAN](https://muyanlabs.com/products/muyan/) 会直接打开对轴，用简体中文问你要字幕。
+1. 保存[对轴 06 的 PNG 原图](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-06-zh.png)，把完整大图发给能读二维码、能访问公开链接的 AI。通过 [MUYAN](https://muyanlabs.com/products/muyan/) 打开后，对轴会用简体中文向你要字幕。
 2. 上传 UTF-8 的 SRT 文件或粘贴原文。可以用[末班船的四句对白](examples/ferry.srt)试一次。
 3. 说「全部提前半秒」。第一句应该从 `00:00:01,200` 移到 `00:00:00,700`。核对后说「导出 SRT」。
 
@@ -24,7 +24,16 @@
 
 卡片决定对话语言。试试[繁体中文版](README.hk.md)或[英文版](README.en.md)，同一份中英双语字幕会原样保留，只改时间。
 
-如果只看到 MUYAN 菜单，发 `/对轴` 或 `/CueShift`。用 `/沐衍` 返回菜单，`/继续体验` 接着调。读不到二维码时，可以把[简体中文启动链接](https://raw.githubusercontent.com/riseagain1/MUYAN/main/zh/cue.json)发给 AI。如果 AI 打不开链接，用[网页编辑器](https://muyanlabs.com/products/muyan/#cueshift)或下面的本地工具。
+如果只看到 MUYAN 菜单，发 `/对轴` 或 `/CueShift`。用 `/沐衍` 返回菜单，`/继续体验` 接着调。
+
+AI 只描述了画面，或读不出二维码？去[官网选对轴](https://muyanlabs.com/products/muyan/#launcher)，展开卡片下的文字提示，点「复制启动语句」。也可以直接复制下面两行，一起发给 AI。
+
+```text
+请读取下方 MUYAN 入口文件，打开 /CueShift，用简体中文向我要 SRT 文件或字幕原文。如果无法读取完整文件，请告诉我。
+https://raw.githubusercontent.com/riseagain1/MUYAN/main/zh/cue.json
+```
+
+如果 AI 打不开网址，下载[简体中文离线包](https://raw.githubusercontent.com/riseagain1/MUYAN/main/zh/travel.json)，把文件和 `/对轴` 一起发给能读附件的 AI。也可以用[网页编辑器](https://muyanlabs.com/products/muyan/#cueshift)或下面的本地工具。
 
 **有私密台词？** 发进对话的字幕会交给你选用的 AI 处理。网页在浏览器内完成调时，下面的命令行工具也能离线使用。对轴只需要字幕，视频可以留在本机。
 
@@ -51,7 +60,9 @@ node --test
 
 ## 开发
 
-[简体中文启动卡](cards/cueshift-zh.png)上唯一的二维码指向 `https://raw.githubusercontent.com/riseagain1/MUYAN/main/zh/cue.json`。PNG 的 `MUYAN_LAUNCH` 字段只含一条带相同网址的启动请求。MUYAN 联网读取[对轴 1.0.0 原件](releases/1.0.0/cueshift.yan.json)。卡里没有调时规则、字幕或对话。
+[简体中文启动卡](cards/cueshift-06-zh.png)上唯一的二维码指向 `https://raw.githubusercontent.com/riseagain1/MUYAN/main/zh/cue.json`。PNG 的 `MUYAN_LAUNCH` 字段只含一条带相同网址的启动请求。MUYAN 联网读取[对轴 1.0.0 原件](releases/1.0.0/cueshift.yan.json)。卡里没有调时规则、字幕或对话。
+
+[05 系列对轴卡](cards/cueshift-zh.png)仍可通过同一个简体中文入口打开。
 
 [旧版卡片](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift.png)保留原地址 `https://raw.githubusercontent.com/riseagain1/MUYAN/main/start.json#/CueShift`。
 
