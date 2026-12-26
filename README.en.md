@@ -1,8 +1,6 @@
-[![CueShift · The first subtitle moves from 1.200 s to 0.700 s](docs/timing.svg)](https://muyanlabs.com/en/products/muyan/)
-
 # CueShift
 
-**[Open MUYAN](https://muyanlabs.com/en/products/muyan/) · [Try in your browser](https://muyanlabs.com/en/products/muyan/#cueshift) · [中文](README.md)**
+**[Save the CueShift card](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift.png) · [Try in your browser](https://muyanlabs.com/en/products/muyan/#cueshift) · [中文](README.md)**
 
 By the time the caption says “Run!”, the actors are already off screen.
 
@@ -10,8 +8,10 @@ Give CueShift an SRT file and tell it how late the captions are. If they get fur
 
 ## In your AI
 
-1. Save the original pass from [MUYAN](https://muyanlabs.com/en/products/muyan/). Send it to an AI that can read the image and open public files.
-2. At the menu send **`/CueShift`** or **`/对轴`**. When it asks for subtitles, attach a UTF-8 SRT file or paste the text. Try [four lines from the ferry](examples/ferry.srt).
+<a href="https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift.png"><img src="cards/cueshift.png" alt="CueShift launch card with a ferry and one QR code for MUYAN" width="240" height="300"></a>
+
+1. Send [this original PNG](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift.png) to an AI that can read QR codes and follow web links. [MUYAN](https://muyanlabs.com/en/products/muyan/) opens CueShift directly. If you see the menu, send **`/CueShift`** or **`/对轴`**.
+2. When CueShift asks for subtitles, attach a UTF-8 SRT file or paste the text. Try [four lines from the last ferry](examples/ferry.srt).
 3. Say “Move every line half a second earlier.” The first cue should now start at `00:00:00,700` instead of `00:00:01,200`. Check the result and ask for an SRT export.
 
 | What you hear | What to say |
@@ -22,11 +22,13 @@ Give CueShift an SRT file and tell it how late the captions are. If they get fur
 | You want to go back a step | Undo. |
 | You need a browser track | Export VTT. |
 
-Send `/muyan` for the menu and `/继续体验` to resume in this chat. If your AI can read files but cannot open the pass, attach the [MUYAN offline bundle](https://raw.githubusercontent.com/riseagain1/MUYAN/main/travel.json) and send `/CueShift`. Switch to the local tools if the AI cannot load the full rules.
+Already in MUYAN? Send `/CueShift`. Use `/muyan` for the menu and `/继续体验` to resume in this chat. If your AI cannot load the full rules, use the [browser editor](https://muyanlabs.com/en/products/muyan/#cueshift) or the command line below.
 
 **Private footage?** The AI you choose receives any subtitles you send it. You can keep the captions on your device using the browser editor or the offline CLI. You never need to upload the video.
 
 ## Check the timing locally
+
+[![CueShift · The first subtitle moves from 1.200 s to 0.700 s](docs/timing.svg)](https://muyanlabs.com/en/products/muyan/#cueshift)
 
 Run these from the repository root with Node.js 22 or later. There are no third-party dependencies.
 
@@ -46,6 +48,8 @@ Each command reads the original file. The last edit uses the **starts** of the f
 | [CLI](cli.mjs) and [JavaScript module](src/cue-engine.mjs) | Fixed patterns and integer timing for repeatable edits on your device. |
 
 ## Development
+
+The [CueShift card](cards/cueshift.png) has one QR code. It points to `https://raw.githubusercontent.com/riseagain1/MUYAN/main/start.json#/CueShift`. The PNG also carries a short request in its `MUYAN_LAUNCH` field. MUYAN loads the [CueShift 1.0.0 rules](releases/1.0.0/cueshift.yan.json) online. The card contains no rules, subtitles or chat history.
 
 [API and formats](docs/engine.md) · [MUYAN entry](https://github.com/riseagain1/MUYAN/blob/main/docs/entry.md) · [App format](https://github.com/riseagain1/MUYAN/blob/main/docs/yan-0.1.md)
 
