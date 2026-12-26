@@ -4,15 +4,18 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url));
-const digest = bytes => createHash('sha256').update(bytes).digest('hex');
-const entry = 'https://raw.githubusercontent.com/riseagain1/MUYAN/main/start.json';
-const route = entry + '#/CueShift';
+const raw = 'https://raw.githubusercontent.com/riseagain1/';
+const entry = raw + 'MUYAN/main/start.json';
+const legacy = entry + '#/CueShift';
+const releases = [
+  { locale: 'zh', guide: 'README.md', app: 'cueshift', command: '/对轴', resume: '/继续体验' },
+  { locale: 'hk', guide: 'README.hk.md', app: 'cueshift-hk', command: '/對軸', resume: '/繼續體驗' },
+  { locale: 'en', guide: 'README.en.md', app: 'cueshift-en', command: '/CueShift', resume: '/Resume' }
+];
 
-test('the launch card carries one short request and no offline rules', () => {
-  const png = read('cards/cueshift.png');
+function launchRequest(png) {
   assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1664, 2080]);
-
   const text = [];
   for (let offset = 8; offset < png.length;) {
     const size = png.readUInt32BE(offset);
@@ -22,27 +25,46 @@ test('the launch card carries one short request and no offline rules', () => {
     }
     offset += size + 12;
   }
-  assert.deepEqual(text, [
-    'iTXtMUYAN_LAUNCH\0\0\0\0\0' +
-      `打开 MUYAN，直接选 /CueShift。读取 ${entry} 后按该入口的 /对轴 路由加载应用。未读到完整原件请说明，勿猜测规则。`
-  ]);
-  assert.ok(!png.includes(read('releases/1.0.0/cueshift.yan.json')));
-});
-
-test('the 4:5 original matches the verified single-code print', () => {
-  const png = read('cards/cueshift.png');
-  // Pin the print verified with an independent QR reader. Before changing
-  // this digest, scan the full PNG and confirm that its only code equals route.
-  assert.equal(digest(png), 'dd7276ef5a7085cb10e55a83fb7fa28093397cdafef3a8cd21ca6b6aca6f6e17', route);
-});
-
-test('both guides offer the original card, its online route and the local editor', () => {
-  for (const guide of ['README.md', 'README.en.md']) {
-    const text = read(guide).toString();
-    for (const required of [
-      'src="cards/cueshift.png"',
-      'https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift.png',
-      route, '/对轴', '/products/muyan/#cueshift'
-    ]) assert.ok(text.includes(required), `${guide} missing ${required}`);
+  const header = 'iTXtMUYAN_LAUNCH\0\0\0\0\0';
+  assert.equal(text.length, 1);
+  assert.ok(text[0].startsWith(header));
+  const request = text[0].slice(header.length);
+  assert.ok(request.length < 512);
+  assert.doesNotMatch(request, /muyan\.yan|\.yan\.json|\.srt\b|-->|\uFFFD|\0/i);
+  for (const { app } of releases) {
+    assert.ok(!png.includes(read(`releases/1.0.0/${app}.yan.json`)));
   }
+  return request;
+}
+
+test('the legacy print retains its single-code launch and original request', () => {
+  const png = read('cards/cueshift.png');
+  assert.equal(launchRequest(png),
+    `打开 MUYAN，直接选 /CueShift。读取 ${entry} 后按该入口的 /对轴 路由加载应用。未读到完整原件请说明，勿猜测规则。`);
+  // Reference print previously verified with an independent QR reader.
+  assert.equal(createHash('sha256').update(png).digest('hex'),
+    'dd7276ef5a7085cb10e55a83fb7fa28093397cdafef3a8cd21ca6b6aca6f6e17', legacy);
 });
+
+for (const { locale, guide, app, command, resume } of releases) {
+  const card = `cards/cueshift-${locale}.png`;
+  const route = raw + `MUYAN/main/${locale}/cue.json`;
+  const download = raw + 'CueShift/main/' + card;
+
+  test(`${guide} offers the matching card, launcher, app and browser editor`, () => {
+    const text = read(guide).toString();
+    const prefix = locale === 'zh' ? '' : '/' + locale;
+    for (const required of [
+      `href="${download}"><img src="${card}"`, route, command, resume,
+      `releases/1.0.0/${app}.yan.json`, `https://muyanlabs.com${prefix}/products/muyan/#cueshift`,
+      ...releases.filter(item => item.guide !== guide).map(item => `](${item.guide})`),
+      raw + 'CueShift/main/cards/cueshift.png', legacy
+    ]) assert.ok(text.includes(required), `${guide} missing ${required}`);
+    assert.ok(text.indexOf(download) < text.indexOf('cards/cueshift.png'));
+  });
+
+  test(`${card} contains one short launch request for ${locale} and no app payload`, () => {
+    const request = launchRequest(read(card));
+    assert.deepEqual(request.match(/https?:\/\/[a-z0-9._~:/?#=-]*[a-z0-9]/gi), [route]);
+  });
+}
