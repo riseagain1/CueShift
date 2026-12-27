@@ -2,11 +2,11 @@
 
 [简体中文](../README.md) · [繁體中文](../README.hk.md) · [English](../README.en.md)
 
-每行执行一条。字幕、标记从 1 开始编号，帧从 0 开始。先选择字幕，再调入点或出点。
-每行執行一項。字幕和標記由 1 開始編號，影格由 0 開始。先選字幕，再調整入點或出點。
-Use one command at a time. Cues and markers start at 1. Frames start at 0. Select the cues before trimming.
+把指令发到已打开对轴的 AI 对话里。每行执行一条。字幕、标记从 1 开始编号，帧从 0 开始。先选择字幕，再调入点或出点。
+在已開啟對軸的 AI 對話中傳送指令。每行執行一項。字幕和標記由 1 開始編號，影格由 0 開始。先選字幕，再調整入點或出點。
+Send one command at a time in your CueShift chat. Cues and markers start at 1. Frames start at 0. Select the cues before trimming.
 
-## 网页时间轴 · 網頁時間軸 · Web timeline
+## 本机时间轴 · 本機時間軸 · Local timeline
 
 | 指令 | 简体中文 | 繁體中文 | English |
 | --- | --- | --- | --- |
@@ -79,11 +79,11 @@ Try these commands in the 24 fps release film. Cue 8 starts at 44.040 s instead 
 
 ## 边界 · 限制 · Limits
 
-**简体中文**　网页在本机解析固定句式。按帧操作需要已知的固定帧率，其他素材请用毫秒。常用时间写法包括 `43.5`、`00:43.500`、`00:00:43,500` 和 `#1044`。时间码和导出精确到毫秒，逐帧微调保留舍入余量。重叠会提示，越界或时长非正会取消整次编辑。请先确认两轨逐句对应，再同步。保存工程保留原稿、当前字幕、标记、锁和位置，不包含视频和撤销历史。字幕内容会随工程保存。
+**简体中文**　本机工具支持固定句式。按帧操作需要已知的固定帧率，其他素材请用毫秒。常用时间写法包括 `43.5`、`00:43.500`、`00:00:43,500` 和 `#1044`。时间码和导出精确到毫秒，逐帧微调保留舍入余量。重叠会提示，越界或时长非正会取消整次编辑。请先确认两轨逐句对应，再同步。保存工程保留原稿、当前字幕、标记、锁和位置，不包含视频和撤销历史。字幕内容会随工程保存。
 
-**繁體中文**　網頁在本機辨識指定句式。逐格操作須已知固定影格率，其他素材請用毫秒。時間碼及匯出精確至毫秒，逐格微調保留捨入餘量。遇到重疊會提示，時間超出範圍或時長不大於零會取消整項編輯。同步前請確認兩軌字幕逐句對應。儲存工程會保留原稿、目前字幕、標記、鎖及位置，並不包含影片或復原記錄。工程包含字幕內容。
+**繁體中文**　本機工具支援指定句式。逐格操作須已知固定影格率，其他素材請用毫秒。時間碼及匯出精確至毫秒，逐格微調保留捨入餘量。遇到重疊會提示，時間超出範圍或時長不大於零會取消整項編輯。同步前請確認兩軌字幕逐句對應。儲存工程會保留原稿、目前字幕、標記、鎖及位置，並不包含影片或復原記錄。工程包含字幕內容。
 
-**English**　The web editor parses supported phrases locally. Use milliseconds unless a constant frame rate is known. Enter `43.5`, `00:43.500`, `00:00:43,500`, or `#1044` for a frame. Exports use integer milliseconds. Frame nudges retain the rounding remainder. Overlaps are reported. Invalid intervals or out-of-bounds changes cancel the whole edit. Check cue correspondence before syncing tracks. A project contains the original and edited subtitle text, markers, locks and playhead. It excludes the media file and undo history.
+**English**　The local editor recognises a fixed set of phrases. Use milliseconds unless a constant frame rate is known. Enter `43.5`, `00:43.500`, `00:00:43,500`, or `#1044` for a frame. Exports use integer milliseconds. Frame nudges retain the rounding remainder. Overlaps are reported. Invalid intervals or out-of-bounds changes cancel the whole edit. Check cue correspondence before syncing tracks. A project contains the original and edited subtitle text, markers, locks and playhead. It excludes the media file and undo history.
 
 ### JavaScript
 

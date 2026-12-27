@@ -59,17 +59,20 @@ for (const { locale, guide, app, command, resume } of releases) {
   const route = raw + `MUYAN/main/${locale}/cue.json`;
   const download = raw + 'CueShift/main/' + card;
 
-  test(`${guide} offers the matching card, launcher, app and browser editor`, () => {
+  test(`${guide} offers the matching card, launcher, app and product demo`, () => {
     const text = read(guide).toString();
     const prefix = locale === 'zh' ? '' : '/' + locale;
     for (const required of [
       `href="${download}"><img src="${card}"`, route, command, resume,
-      `releases/1.0.0/${app}.yan.json`, `https://muyanlabs.com${prefix}/products/muyan/#cueshift`,
+      `releases/2.0.0/${app}.yan.json`, `releases/1.0.0/${app}.yan.json`,
+      `https://muyanlabs.com${prefix}/products/muyan/#cueshift`,
       `https://muyanlabs.com${prefix}/products/muyan/#launcher`, `](${previous})`, `](${prior})`,
       raw + `MUYAN/main/${locale}/travel.json`,
       ...releases.filter(item => item.guide !== guide).map(item => `](${item.guide})`),
       raw + 'CueShift/main/cards/cueshift.png', legacy
     ]) assert.ok(text.includes(required), `${guide} missing ${required}`);
+    assert.doesNotMatch(text, /muyanlabs\.com\/(?:\w+\/)?cueshift\//);
+    assert.ok(text.indexOf(download) < text.indexOf('node serve.mjs'));
     assert.ok(text.indexOf(download) < text.indexOf(previous));
     assert.ok(text.indexOf(download) < text.indexOf('cards/cueshift.png'));
     const textLaunch = text.match(/```text\n([^\n]+)\n([^\n]+)\n```/);

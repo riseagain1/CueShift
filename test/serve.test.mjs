@@ -45,8 +45,10 @@ test('local desk serves browser modules only on loopback', async t => {
   assert.equal(response.statusCode, 403);
   const location = async path => (await get(path)).headers.get('Location');
   assert.equal(await location('/?lang=hk&ignore=1'), '/web/?lang=hk');
-  assert.equal(await location('/web/?lang=en&demo=film&file=private.mp4'),
-    'https://muyanlabs.com/cueshift/?lang=en&demo=film');
+  for (const [lang, prefix] of [['zh', ''], ['hk', '/hk'], ['en', '/en'], ['invalid', ''], ['', '']]) {
+    assert.equal(await location('/web/?lang=' + lang + '&demo=film&file=private.mp4'),
+      'https://muyanlabs.com' + prefix + '/products/muyan/#cueshift');
+  }
   assert.equal(await location('/hk/products/muyan/'), 'https://muyanlabs.com/hk/products/muyan/#cueshift');
   await assert.rejects(startServer('0.0.0.0'), /Usage/);
 });

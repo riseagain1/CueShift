@@ -50,7 +50,7 @@ fine|逐帧时间轴|逐格時間軸|Frame view
 gap|距上一句|距上一句|Gap from previous
 ready|试试「第八句晚出现六帧」，然后输入「再提前两帧」。|試試「第 8 句入點延後六格」，再輸入「再提前兩格」。|Try “Cue 8 start 6 frames later”, then “Another 2 frames earlier”.
 exit|退出全屏|離開全螢幕|Exit full screen
-localDemo|去官网试用发布片 ↗|到官網試用發布片 ↗|Try the film online ↗
+localDemo|查看对轴演示 ↗|觀看對軸示範 ↗|View CueShift demo ↗
 tooBig|工程大于 48 MiB，请分别导出字幕。|專案大於 48 MiB，請分別匯出字幕。|Project exceeds 48 MiB. Export each track separately.
 zoomIn|放大|放大|Zoom in
 zoomOut|缩小|縮小|Zoom out

@@ -124,7 +124,7 @@ document.ondrop=e=>{
 window.addEventListener('beforeunload',event=>{if(dirty||draft){event.preventDefault();event.returnValue=''}});
 async function demo(chapter=0){
  if(loadingFile||!checkDraft()||s&&dirty&&!confirm(w.saveFirst))return;
- if(offline){location.assign('https://muyanlabs.com/cueshift/?lang='+lang+'&demo=film');return}
+ if(offline){location.assign($('home').href);return}
  loadingFile=true;$('work').inert=true;msg(w.fetch);
  try{
   const [clip,hk,en]=await Promise.all([film,'/captions/muyan-v6-hk.vtt','/captions/muyan-v6-en.vtt'].map(async path=>{

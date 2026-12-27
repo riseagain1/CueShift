@@ -1,10 +1,14 @@
 # CueShift · Developer notes
 
-[中文](../README.md) · [English](../README.en.md) · [SRT sample](../examples/ferry.srt) · [Expected VTT](../examples/ferry.synced.vtt)
+[简体中文](../README.md) · [繁體中文](../README.hk.md) · [English](../README.en.md) · [SRT sample](../examples/ferry.srt) · [Expected VTT](../examples/ferry.synced.vtt)
 
 ## What opens in MUYAN
 
-The launcher selects `muyan.cueshift` with `/对轴` or `/CueShift`. It checks the [published app file](../releases/1.0.0/cueshift.yan.json) before opening the conversation. The AI reads the instructions in that JSON and handles the dialogue. It may use its own calculation tools. The launcher does not execute the JavaScript in this repository.
+Send the CueShift launch card to your AI to open the workbench. The card selects the matching 2.0.0 instructions in [Simplified Chinese](../releases/2.0.0/cueshift.yan.json), [Traditional Chinese](../releases/2.0.0/cueshift-hk.yan.json) or [English](../releases/2.0.0/cueshift-en.yan.json). From the MUYAN menu, use `/对轴`, `/對軸` or `/CueShift`. The AI uses its own tools to inspect media, edit subtitles and export files. The launcher does not execute this repository’s JavaScript. The [website](https://muyanlabs.com/en/products/muyan/#cueshift) offers a demo and the launch card.
+
+### Original 1.0.0 release
+
+These details identify the [original Simplified Chinese app file](../releases/1.0.0/cueshift.yan.json).
 
 | Property | Value |
 | --- | --- |
@@ -18,7 +22,7 @@ The file matches the [first MUYAN release of CueShift](https://github.com/riseag
 
 ## JavaScript
 
-The module is the [timing engine used by the web editor](https://github.com/riseagain1/MUYAN-site/blob/680f23d6f4931380bd7dfd7e02831de3a1dea76e/public/cue-engine.mjs). It has no DOM, AI or network dependencies.
+The [timing engine](../src/cue-engine.mjs) has no DOM, AI or network dependencies. The local timeline and [studio CLI](studio.md) share the [session](../src/cue-session.mjs) and [media](../src/cue-media.mjs) modules.
 
 Run this from the repository root with Node.js 22+.
 
@@ -51,7 +55,7 @@ Let `a` and `b` be the original first and last cue starts. Let `A` and `B` be th
 
 The ferry sample maps 1,200 and 7,200 ms to 700 and 6,640 ms. The scale is 0.99. The last line ends at 7,828 ms because the same transformation applies beyond the second anchor. Use a fixed shift when you want durations to stay constant.
 
-## CLI
+## Original SRT CLI
 
 ```sh
 node cli.mjs examples/ferry.srt "All 500 ms earlier" "Lines 2-3 100 ms later" --preview
@@ -67,6 +71,6 @@ node cli.mjs - "全部提前半秒" -o first-cut.srt < examples/ferry.srt
 
 ## Boundaries
 
-Only UTF-8 SRT input. Optional BOM, optional numeric indices, blank lines between cues, one or more nonempty text lines per cue. Timestamps must use `HH:MM:SS,mmm` or `HH:MM:SS.mmm` within 00:00:00,000–99:59:59,999. Cue ends must be later than starts. ASS styling, frame-rate conversions and WebVTT input are outside this format.
+`cli.mjs` accepts only UTF-8 SRT input. Optional BOM, optional numeric indices, blank lines between cues, one or more nonempty text lines per cue. Timestamps must use `HH:MM:SS,mmm` or `HH:MM:SS.mmm` within 00:00:00,000–99:59:59,999. Cue ends must be later than starts. ASS styling, frame-rate conversions and WebVTT input are outside this format.
 
 Edits preserve file order and text. A large range shift may put cues out of chronological order. Check that starts are nondecreasing before sending WebVTT to a player. Player support for SRT markup varies.

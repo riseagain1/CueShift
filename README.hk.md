@@ -1,14 +1,35 @@
 # 對軸 · CueShift 2.0
 
-**[開啟時間軸](https://muyanlabs.com/cueshift/?lang=hk) · [試用 MUYAN 發佈片](https://muyanlabs.com/cueshift/?lang=hk&demo=film) · [儲存繁體中文啟動卡](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-07-hk.png) · [简体中文](README.md) · [English](README.en.md)**
+**[儲存繁體中文啟動卡](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-07-hk.png) · [觀看產品示範](https://muyanlabs.com/hk/products/muyan/#cueshift) · [简体中文](README.md) · [English](README.en.md)**
 
-把影片拖進對軸，畫面與聲音留在原片內，可讀取的字幕會逐軌顯示。按一下字幕就能重看該段畫面，拖動兩端便可調校入點及出點。也可以打字說「第 8 句入點延後六格」。
+對軸是 MUYAN 裏的字幕工作台。將啟動卡傳給 AI，就能在同一段對話中查看時間軸、微調字幕和匯出檔案。官網提供產品示範和啟動卡，編輯在你的 AI 裏進行。
 
-## 重看第 43 秒
+## 在 AI 裏開啟對軸
 
-開啟上方的完整發佈片。全片 6 分 20 秒，每秒 24 格，共 9,120 格。時間軸顯示 8 個章節，S1 是繁體中文，S2 是英文，各有 92 句。官網示範會載入影片及兩份外掛字幕。完整 MP4 母片可直接讀出兩條內嵌字幕軌。
+<a href="https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-07-hk.png"><img src="cards/cueshift-07-hk.png" alt="繁體中文對軸啟動卡，渡輪駛過海港，卡面附有一個 MUYAN 二維碼" width="312" height="450"></a>
 
-在指令欄逐行輸入。先鎖定英文，再選取第一軌第 8 句，只延後入點。重看播放頭前 3 秒至後 5 秒，檢查結果後復原。
+1. 儲存上方的 07 版原圖，傳給能讀取二維碼及開啟公開連結的 AI。如只看到 MUYAN 選單，傳送 `/對軸` 或 `/CueShift`。
+2. 在同一段對話上載影片及外掛字幕，或只傳送 SRT、VTT。也可以貼上[《末班船》示例字幕](examples/ferry.srt)，說「將第 2 至 3 句提前 100 毫秒，列出修改前後的時間」。第 2 句應由 3.000 秒移至 2.900 秒。
+3. 用 `/audit` 檢查時間，`/undo` 復原，`/export srt` 或 `/export vtt` 匯出目前字幕軌的副本。用 `/沐衍` 返回選單，`/繼續體驗` 繼續調校。
+
+能否讀取影片、繪製附有畫面及波形的時間軸、產生預覽短片或提供附件，視乎所選 AI 的工具。如只能處理文字，可用相鄰字幕的時間表逐句調整。已燒錄在畫面上的字幕無法直接分拆，請另附字幕檔。對話附件會交由所選 AI 服務處理。
+
+### 無法辨識啟動卡時
+
+AI 只描述畫面，或讀不到二維碼？在[官網選擇對軸](https://muyanlabs.com/hk/products/muyan/#launcher)，展開卡片下方的文字提示，按「複製啟動指令」。也可以直接複製以下兩行，一起傳給 AI。
+
+```text
+請讀取下方 MUYAN 入口檔案，開啟 /CueShift，用香港繁體中文請我提供影片或字幕。無法讀取完整檔案或分析影片時請說明。
+https://raw.githubusercontent.com/riseagain1/MUYAN/main/hk/cue.json
+```
+
+如果 AI 無法開啟連結，下載[繁體中文離線套件](https://raw.githubusercontent.com/riseagain1/MUYAN/main/hk/travel.json)，把檔案和 `/對軸` 一起傳給能讀取附件的 AI。
+
+## 發佈片裏的六格調整
+
+以 MUYAN 發佈片母片為例。全片 6 分 20 秒，每秒 24 格，共 9,120 格、8 個章節。S1 是繁體中文，S2 是英文，各有 92 句。
+
+讀入這類雙軌素材後，告訴 AI「放大 43 秒附近。第 8 句入點延後六格，結束時間不變，英文暫時不要動」。也可逐行傳送以下指令，鎖定英文軌，調整第一軌第 8 句的入點，預覽及檢查後復原。
 
 ```
 /lock S2
@@ -21,37 +42,7 @@
 
 入點由 `00:43.790` 移到 `00:44.040`，出點仍是 `00:48.210`。第 8 句會有一項雙軌時間差提示，英文軌維持原樣。輸入最後一項指令前，可以先比較原稿。
 
-## 編輯自己的影片
-
-1. 一次選取一段影片和相關的 SRT、VTT，也可只選字幕。[末班船](examples/ferry.srt)只有四句，適合練習。網頁版在瀏覽器內處理本機檔案，不會上載。官網示範會下載公開素材。
-2. 按一下字幕區塊或輸入 `/goto 00:43.500` 定位。用 `/mark 開場` 加入標記，`/select 7-12` 選取範圍，`/shift -120ms` 將整段提前。字幕和標記由 1 開始編號，影格由 0 開始。[三語指令表](docs/commands.md)還有分割、合併、更換文字、跨軌同步及首尾校正。
-3. 比較原稿，查看重疊或跨越切點的提示。切點按畫面變化推算，閃白可能誤報，漸變則可能遺漏。請先核對畫面再決定是否修改。
-4. 匯出目前字幕軌為 SRT 或 VTT。要繼續編輯多軌字幕，請另存工程檔，之後與原片一同開啟。工程檔包含原稿與修改後的**全部字幕文字**、標記、鎖定狀態及播放位置，不含影片、音訊和復原記錄。
-
-### 檔案及精度
-
-- 支援非分段 MP4、MOV、M4V 的 `tx3g`、`text` 獨立文字軌，以及每個不超過 2 MiB 的 UTF-8 SRT 及 WebVTT。若只有燒錄在畫面的字幕或對白，請另附字幕檔。網頁版沒有語音或畫面文字辨識功能。
-- 網頁版在本機辨識[指定句式](docs/commands.md)。逐格編輯須先確認固定影格率，其他素材請用毫秒。播放、縮圖及波形視乎瀏覽器的解碼能力。MP4 波形取自第一條音軌，最長 30 分鐘，壓縮音訊上限為 64 MiB。
-- 匯出 VTT 會保留字幕定位參數，樣式表及註解會丟失。網頁預覽只區分頂部 `line:0` 和底部。
-
-## 在自己的 AI 裏用
-
-<a href="https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-07-hk.png"><img src="cards/cueshift-07-hk.png" alt="繁體中文對軸啟動卡，渡輪駛過海港，卡面附有一個 MUYAN 二維碼" width="312" height="450"></a>
-
-儲存上方的 07 版原圖，傳給能讀取二維碼及開啟公開連結的 AI。透過 [MUYAN](https://muyanlabs.com/hk/products/muyan/#cueshift) 開啟後，傳送影片連同外掛字幕，或只傳字幕，例如「放大 43 秒附近」。能否讀取影片、產生畫面或輸出預覽短片，視乎所選 AI 的工具。對話附件會交由該服務處理，涉及私隱的素材可留在本機工作台。
-
-如果只看到 MUYAN 選單，傳送 `/對軸` 或 `/CueShift`。用 `/沐衍` 返回選單，`/繼續體驗` 繼續調校。
-
-AI 只描述畫面，或讀不到二維碼？在[官網選擇對軸](https://muyanlabs.com/hk/products/muyan/#launcher)，展開卡片下方的文字提示，按「複製啟動指令」。也可以直接複製以下兩行，一起傳給 AI。
-
-```text
-請讀取下方 MUYAN 入口檔案，開啟 /CueShift，用香港繁體中文請我提供影片或字幕。無法讀取完整檔案或分析影片時請說明。
-https://raw.githubusercontent.com/riseagain1/MUYAN/main/hk/cue.json
-```
-
-如果 AI 無法開啟連結，下載[繁體中文離線套件](https://raw.githubusercontent.com/riseagain1/MUYAN/main/hk/travel.json)，把檔案和 `/對軸` 一起傳給能讀取附件的 AI。也可以用[網頁編輯器](https://muyanlabs.com/cueshift/?lang=hk)或下方的本機工具。
-
-## 在本機執行
+## 開發者與本機工具
 
 下載儲存庫，在根目錄以 Node.js 22 或以上版本啟動，毋須安裝第三方 npm 套件。
 
@@ -59,7 +50,7 @@ https://raw.githubusercontent.com/riseagain1/MUYAN/main/hk/cue.json
 node serve.mjs
 ```
 
-開啟[本機時間軸](http://127.0.0.1:4173/web/?lang=hk)。服務只監聽本機，如連接埠已被佔用，執行 `node serve.mjs 0` 自動選用其他連接埠。示範片會在官網開啟。可另開終端機直接處理本機檔案。
+開啟[本機時間軸](http://127.0.0.1:4173/web/?lang=hk)。服務只監聽本機，如連接埠已被佔用，執行 `node serve.mjs 0` 自動選用其他連接埠。按「觀看對軸示範」會開啟官網介紹頁。可另開終端機直接處理本機檔案。
 
 ```sh
 node studio.mjs examples/ferry.srt --lang hk --fps 24 "/select 2-3" "/shift -3f" -o ferry-timed.vtt
@@ -68,6 +59,14 @@ node --test
 ```
 
 [本機工作台](docs/studio.md)支援多軌工程、批次指令和檢查報告。配合本機 FFmpeg 可輸出附有縮圖與波形的 SVG 時間軸，或疊加目前字幕軌的預覽短片，最長 60 秒。命令列工具只會寫入新檔案。`cli.mjs` 保留 1.0 的 SRT 操作。
+
+如已儲存 `.cueshift.json` 工程，可在本機時間軸中連同原片一起開啟。工程包含原稿與修改後的全部字幕、標記、軌道鎖及播放位置，不含影音和復原記錄。
+
+### 本機工具的檔案及精度
+
+- 支援非分段 MP4、MOV、M4V 的 `tx3g`、`text` 獨立文字軌，以及每個不超過 2 MiB 的 UTF-8 SRT 及 WebVTT。若只有燒錄在畫面的字幕或對白，請另附字幕檔。網頁版沒有語音或畫面文字辨識功能。
+- 網頁版在本機辨識[指定句式](docs/commands.md)。逐格編輯須先確認固定影格率，其他素材請用毫秒。播放、縮圖及波形視乎瀏覽器的解碼能力。MP4 波形取自第一條音軌，最長 30 分鐘，壓縮音訊上限為 64 MiB。
+- 匯出 VTT 會保留字幕定位參數，樣式表及註解會丟失。網頁預覽只區分頂部 `line:0` 和底部。
 
 ## 開發
 

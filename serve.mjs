@@ -36,7 +36,8 @@ async function serve(req, res) {
     const lang = url.searchParams.get('lang');
     const locale = ['zh', 'hk', 'en'].includes(lang) ? 'lang=' + lang : '';
     if (url.searchParams.get('demo') === 'film') {
-      return redirect(site + '/cueshift/?' + (locale ? locale + '&' : '') + 'demo=film');
+      const prefix = lang === 'en' || lang === 'hk' ? '/' + lang : '';
+      return redirect(site + prefix + '/products/muyan/#cueshift');
     }
     if (!path.startsWith('/web/')) return redirect('/web/' + (locale ? '?' + locale : ''));
     path = '/web/index.html';
