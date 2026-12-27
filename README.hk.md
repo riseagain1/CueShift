@@ -1,6 +1,6 @@
 # 對軸 · CueShift
 
-**[儲存繁體中文啟動卡](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-06-hk.png)　·　[試用網頁版](https://muyanlabs.com/hk/products/muyan/#cueshift)　·　[简体中文](README.md)　·　[English](README.en.md)**
+**[儲存繁體中文啟動卡](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-07-hk.png)　·　[試用網頁版](https://muyanlabs.com/hk/products/muyan/#cueshift)　·　[简体中文](README.md)　·　[English](README.en.md)**
 
 「人都跑出鏡頭了，字幕才出『跑吧』。」
 
@@ -8,9 +8,9 @@
 
 ## 在自己的 AI 裏用
 
-<a href="https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-06-hk.png"><img src="cards/cueshift-06-hk.png" alt="繁體中文對軸啟動卡，渡輪駛過海港，卡面附有一個 MUYAN 二維碼" width="312" height="450"></a>
+<a href="https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-07-hk.png"><img src="cards/cueshift-07-hk.png" alt="繁體中文對軸啟動卡，渡輪駛過海港，卡面附有一個 MUYAN 二維碼" width="312" height="450"></a>
 
-1. 儲存[對軸 06 的 PNG 原圖](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-06-hk.png)，把整張大圖傳給能讀取二維碼和開啟公開連結的 AI。透過 [MUYAN](https://muyanlabs.com/hk/products/muyan/) 開啟後，對軸會用香港繁體中文請你提供字幕。
+1. 儲存[對軸 07 的 PNG 原圖](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-07-hk.png)，把整張大圖傳給能讀取二維碼和開啟公開連結的 AI。透過 [MUYAN](https://muyanlabs.com/hk/products/muyan/) 開啟後，對軸會用香港繁體中文請你提供字幕。
 2. 上載 UTF-8 格式的 SRT 檔案，或直接貼上原文。可以先用[尾班船的四句對白](examples/ferry.srt)試試。
 3. 說「全部提前半秒」。第一句應該由 `00:00:01,200` 移至 `00:00:00,700`。核對後說「匯出 SRT」。
 
@@ -60,9 +60,9 @@ node --test
 
 ## 開發
 
-[繁體中文啟動卡](cards/cueshift-06-hk.png)上唯一的二維碼指向 `https://raw.githubusercontent.com/riseagain1/MUYAN/main/hk/cue.json`。PNG 的 `MUYAN_LAUNCH` 欄位只載有一句附上同一網址的啟動要求。MUYAN 會上網讀取[對軸 1.0.0 繁體中文版](releases/1.0.0/cueshift-hk.yan.json)。卡內沒有調時規則、字幕或對話記錄。
+[繁體中文啟動卡](cards/cueshift-07-hk.png)上唯一的二維碼指向 `https://raw.githubusercontent.com/riseagain1/MUYAN/main/hk/cue.json`。PNG 的 `MUYAN_LAUNCH` 欄位只載有一句附上同一網址的啟動要求。MUYAN 會上網讀取[對軸 1.0.0 繁體中文版](releases/1.0.0/cueshift-hk.yan.json)。卡內沒有調時規則、字幕或對話記錄。
 
-[05 系列對軸卡](cards/cueshift-hk.png)仍可透過同一個繁體中文入口開啟。
+[06 版](cards/cueshift-06-hk.png)同 [05 版](cards/cueshift-hk.png)沿用同一繁體中文入口，舊卡仍可使用。
 
 [舊版卡片](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift.png)保留原有網址 `https://raw.githubusercontent.com/riseagain1/MUYAN/main/start.json#/CueShift`。
 

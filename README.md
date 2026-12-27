@@ -1,6 +1,6 @@
 # 对轴 · CueShift
 
-**[保存简体中文启动卡](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-06-zh.png)　·　[试用网页版](https://muyanlabs.com/products/muyan/#cueshift)　·　[繁體中文](README.hk.md)　·　[English](README.en.md)**
+**[保存简体中文启动卡](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-07-zh.png)　·　[试用网页版](https://muyanlabs.com/products/muyan/#cueshift)　·　[繁體中文](README.hk.md)　·　[English](README.en.md)**
 
 「人都跑出画面了，字幕才说『跑吧』。」
 
@@ -8,9 +8,9 @@
 
 ## 在自己的 AI 里用
 
-<a href="https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-06-zh.png"><img src="cards/cueshift-06-zh.png" alt="对轴启动卡，配有一艘渡轮和一枚直达对轴的二维码" width="312" height="450"></a>
+<a href="https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-07-zh.png"><img src="cards/cueshift-07-zh.png" alt="对轴启动卡，配有一艘渡轮和一枚直达对轴的二维码" width="312" height="450"></a>
 
-1. 保存[对轴 06 的 PNG 原图](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-06-zh.png)，把完整大图发给能读二维码、能访问公开链接的 AI。通过 [MUYAN](https://muyanlabs.com/products/muyan/) 打开后，对轴会用简体中文向你要字幕。
+1. 保存[对轴 07 的 PNG 原图](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-07-zh.png)，把完整大图发给能读二维码、能访问公开链接的 AI。通过 [MUYAN](https://muyanlabs.com/products/muyan/) 打开后，对轴会用简体中文向你要字幕。
 2. 上传 UTF-8 的 SRT 文件或粘贴原文。可以用[末班船的四句对白](examples/ferry.srt)试一次。
 3. 说「全部提前半秒」。第一句应该从 `00:00:01,200` 移到 `00:00:00,700`。核对后说「导出 SRT」。
 
@@ -60,9 +60,9 @@ node --test
 
 ## 开发
 
-[简体中文启动卡](cards/cueshift-06-zh.png)上唯一的二维码指向 `https://raw.githubusercontent.com/riseagain1/MUYAN/main/zh/cue.json`。PNG 的 `MUYAN_LAUNCH` 字段只含一条带相同网址的启动请求。MUYAN 联网读取[对轴 1.0.0 原件](releases/1.0.0/cueshift.yan.json)。卡里没有调时规则、字幕或对话。
+[简体中文启动卡](cards/cueshift-07-zh.png)上唯一的二维码指向 `https://raw.githubusercontent.com/riseagain1/MUYAN/main/zh/cue.json`。PNG 的 `MUYAN_LAUNCH` 字段只含一条带相同网址的启动请求。MUYAN 联网读取[对轴 1.0.0 原件](releases/1.0.0/cueshift.yan.json)。卡里没有调时规则、字幕或对话。
 
-[05 系列对轴卡](cards/cueshift-zh.png)仍可通过同一个简体中文入口打开。
+[06 版](cards/cueshift-06-zh.png)和 [05 版](cards/cueshift-zh.png)沿用同一简体中文入口，原图仍可使用。
 
 [旧版卡片](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift.png)保留原地址 `https://raw.githubusercontent.com/riseagain1/MUYAN/main/start.json#/CueShift`。
 

@@ -1,6 +1,6 @@
 # CueShift
 
-**[Save the English card](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-06-en.png) · [Try in your browser](https://muyanlabs.com/en/products/muyan/#cueshift) · [简体中文](README.md) · [繁體中文](README.hk.md)**
+**[Save the English card](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-07-en.png) · [Try in your browser](https://muyanlabs.com/en/products/muyan/#cueshift) · [简体中文](README.md) · [繁體中文](README.hk.md)**
 
 By the time the caption says “Run!”, the actors are already off screen.
 
@@ -8,9 +8,9 @@ Give CueShift an SRT file and tell it how late the captions are. If they get fur
 
 ## In your AI
 
-<a href="https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-06-en.png"><img src="cards/cueshift-06-en.png" alt="CueShift launch card with a ferry and one QR code for MUYAN" width="312" height="450"></a>
+<a href="https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-07-en.png"><img src="cards/cueshift-07-en.png" alt="CueShift launch card with a ferry and one QR code for MUYAN" width="312" height="450"></a>
 
-1. Send the [full-size CueShift 06 PNG](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-06-en.png) to an AI that can read QR codes and open public links. Once [MUYAN](https://muyanlabs.com/en/products/muyan/) loads CueShift, it asks for your subtitles in English.
+1. Send the [full-size CueShift 07 PNG](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-07-en.png) to an AI that can read QR codes and open public links. Once [MUYAN](https://muyanlabs.com/en/products/muyan/) loads CueShift, it asks for your subtitles in English.
 2. Attach a UTF-8 SRT file or paste the text. Try [four lines from the last ferry](examples/ferry.srt).
 3. Say “Move every line half a second earlier.” The first cue should now start at `00:00:00,700` instead of `00:00:01,200`. Check the result and ask for an SRT export.
 
@@ -60,9 +60,9 @@ Each command reads the original file. The last edit uses the **starts** of the f
 
 ## Development
 
-The single QR code on the [English card](cards/cueshift-06-en.png) points to `https://raw.githubusercontent.com/riseagain1/MUYAN/main/en/cue.json`. The PNG’s `MUYAN_LAUNCH` field contains only a short request with the same URL. MUYAN loads the [English CueShift 1.0.0 rules](releases/1.0.0/cueshift-en.yan.json) online. The card contains no rules, subtitles or chat history.
+The single QR code on the [English card](cards/cueshift-07-en.png) points to `https://raw.githubusercontent.com/riseagain1/MUYAN/main/en/cue.json`. The PNG’s `MUYAN_LAUNCH` field contains only a short request with the same URL. MUYAN loads the [English CueShift 1.0.0 rules](releases/1.0.0/cueshift-en.yan.json) online. The card contains no rules, subtitles or chat history.
 
-The [previous English card](cards/cueshift-en.png) still uses the same English launch link.
+The [06](cards/cueshift-06-en.png) and [05](cards/cueshift-en.png) editions still open the same English version of CueShift.
 
 The [original card](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift.png) keeps its legacy route `https://raw.githubusercontent.com/riseagain1/MUYAN/main/start.json#/CueShift`.
 

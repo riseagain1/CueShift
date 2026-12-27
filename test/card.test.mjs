@@ -46,9 +46,16 @@ test('the legacy print retains its single-code launch and original request', () 
     'dd7276ef5a7085cb10e55a83fb7fa28093397cdafef3a8cd21ca6b6aca6f6e17', legacy);
 });
 
+const verified07 = {
+  zh: '6dcf4663024ab8784b5d409b057a97ea7eb896d2c203e3d68fdf66bdca42c928',
+  hk: '7eb1a8db128c16657a56aa2e0de1b45a7a429a683d136d22082344a7e7a4809e',
+  en: '575968de18d20386977203417341a49bc4ae9630981a66a2102b328ed561956d',
+};
+
 for (const { locale, guide, app, command, resume } of releases) {
   const previous = `cards/cueshift-${locale}.png`;
-  const card = `cards/cueshift-06-${locale}.png`;
+  const prior = `cards/cueshift-06-${locale}.png`;
+  const card = `cards/cueshift-07-${locale}.png`;
   const route = raw + `MUYAN/main/${locale}/cue.json`;
   const download = raw + 'CueShift/main/' + card;
 
@@ -58,7 +65,7 @@ for (const { locale, guide, app, command, resume } of releases) {
     for (const required of [
       `href="${download}"><img src="${card}"`, route, command, resume,
       `releases/1.0.0/${app}.yan.json`, `https://muyanlabs.com${prefix}/products/muyan/#cueshift`,
-      `https://muyanlabs.com${prefix}/products/muyan/#launcher`, `](${previous})`,
+      `https://muyanlabs.com${prefix}/products/muyan/#launcher`, `](${previous})`, `](${prior})`,
       raw + `MUYAN/main/${locale}/travel.json`,
       ...releases.filter(item => item.guide !== guide).map(item => `](${item.guide})`),
       raw + 'CueShift/main/cards/cueshift.png', legacy
@@ -76,7 +83,13 @@ for (const { locale, guide, app, command, resume } of releases) {
     assert.deepEqual(request.match(/https?:\/\/[a-z0-9._~:/?#=-]*[a-z0-9]/gi), [route]);
   });
 
-  test(`${card} retains the verified ${locale} launch request on the taller 06 print`, () => {
-    assert.equal(launchRequest(read(card), 2400), launchRequest(read(previous)));
+  test(`${prior} retains the verified ${locale} launch request on the taller 06 print`, () => {
+    assert.equal(launchRequest(read(prior), 2400), launchRequest(read(previous)));
+  });
+
+  test(`${card} updates the mark and keeps the same ${locale} route and request`, () => {
+    const png = read(card);
+    assert.equal(launchRequest(png, 2400), launchRequest(read(prior), 2400));
+    assert.equal(createHash('sha256').update(png).digest('hex'), verified07[locale]);
   });
 }
