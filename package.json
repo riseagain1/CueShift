@@ -1,10 +1,18 @@
 {
   "name": "cueshift",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Local SRT timing engine and the CueShift app for MUYAN",
+  "description": "Local multi-track subtitle timeline, media reader and CueShift app for MUYAN",
   "type": "module",
-  "exports": "./src/cue-engine.mjs",
-  "scripts": { "test": "node --test" },
+  "exports": {
+    ".": "./src/cue-engine.mjs",
+    "./session": "./src/cue-session.mjs",
+    "./media": "./src/cue-media.mjs"
+  },
+  "scripts": {
+    "start": "node serve.mjs",
+    "studio": "node studio.mjs",
+    "test": "node --test"
+  },
   "engines": { "node": ">=22" }
 }

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101314">
+<meta name="referrer" content="no-referrer">
+<title>CueShift 2.0 · MUYAN</title>
+<link rel="stylesheet" href="./editor.css">
+<script type="module" src="./editor.js"></script>
+</head>
+<body>
+<header>
+ <a id="home" href="/products/muyan/#cueshift" class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 17v6m6-13v20m6-25v30m7-24v18m6-14v10m6-7v4"/><path class="accent" d="M19 3h5l-2.5 4z"/></svg>CueShift <small>2.0</small></a>
+ <span id="name"></span>
+ <nav>
+ <button id="open" data-icon="plus" data-i="open"></button>
+ <button id="help" data-icon="help" data-tip="guide"></button>
+ <select id="lang" aria-label="Language"><option value="zh">简体</option><option value="hk">繁體</option><option value="en">EN</option></select>
+ <button id="save" data-icon="download" class="primary" data-i="export" disabled></button>
+ </nav>
+</header>
+<input id="files" hidden type="file" multiple accept="video/*,.mp4,.mov,.m4v,.webm,.srt,.vtt,.json">
+<main>
+ <section id="welcome">
+  <div class="intro">
+   <div class="caps"><span class="led"></span> MUYAN &nbsp; / &nbsp; <span data-i="desk"></span></div>
+   <h1 data-i="title"></h1>
+   <p data-i="intro"></p>
+   <div class="actions"><button id="choose" class="primary" data-icon="file" data-i="choose"></button><button id="demo" data-icon="play" data-i="demo"></button></div>
+   <p class="sub" data-i="private"></p>
+   <div id="load" role="status"></div>
+  </div>
+  <div class="cover">
+   <div class="cover-head"><span>MUYAN &nbsp; / &nbsp; SPECIAL EVENT</span><span>24 FPS &nbsp; &nbsp; 06:20</span></div>
+   <div id="poster"><span>01</span><b>MUYAN</b></div>
+   <div class="overview" aria-hidden="true"></div>
+   <div class="spec"><span data-i="demoHint"></span><span>01 / 08</span></div>
+  </div>
+ </section>
+ <div id="work" hidden>
+  <div id="info"><span id="stats"></span><span id="progress"></span><button id="attach" data-icon="plus" data-i="attach"></button></div>
+  <div class="workspace">
+   <section class="stage">
+    <div class="screen" id="screen">
+     <video id="video" preload="metadata" playsinline disablepictureinpicture></video>
+     <div id="blank" data-i="noVideo"></div><div id="caption"></div>
+     <span id="ab"></span><button id="leave" data-icon="close" data-tip="exit"></button>
+    </div>
+    <div class="transport">
+     <button id="play" class="round" data-icon="play" data-tip="play"></button>
+     <button id="prev" data-icon="prev" data-tip="prev"></button>
+     <button id="next" data-icon="next" data-tip="next"></button>
+     <button id="clock" data-tip="seek"></button><span id="frame"></span>
+     <span class="space"></span>
+     <button id="repeat" data-icon="loop" data-tip="repeat" aria-pressed="false"></button>
+     <button id="monitor" data-icon="cc" data-tip="captions" aria-pressed="true"></button>
+     <button id="audio" data-icon="volume" data-tip="mute"></button>
+     <button id="wide" data-icon="expand" data-tip="expand"></button>
+    </div>
+   </section>
+   <section class="side">
+    <div class="tabs"><button data-tab="edit" data-i="edit"></button><button data-tab="list" data-i="list"></button><button data-tab="markers" data-i="markers"></button><button data-tab="audit" data-i="audit"></button></div>
+    <div id="edit" class="pane">
+      <div class="h"><select id="track" data-tip="track"></select><button id="lock" data-icon="unlock" data-tip="lock"></button><span class="space"></span><button id="earlier" data-icon="left" data-tip="earlier"></button><span id="index"></span><button id="later" data-icon="right" data-tip="later"></button></div>
+      <div class="timeboxes">
+       <label><span data-i="in"></span><input id="in" inputmode="text" spellcheck="false" autocomplete="off"></label>
+       <label><span data-i="out"></span><input id="out" inputmode="text" spellcheck="false" autocomplete="off"></label>
+       <div><span data-i="length"></span><output id="length"></output></div>
+      </div>
+      <textarea id="text" data-tip="text" rows="2" maxlength="12000"></textarea>
+      <div class="h" id="ops"><select id="edge" data-tip="nudge"><option value="in" data-i="in"></option><option value="out" data-i="out"></option><option value="shift" data-i="move"></option></select>
+       <button id="back">−1f</button><button id="forward">+1f</button><span class="space"></span>
+       <button id="compare" data-i="compare" aria-pressed="false"></button><button id="apply" class="primary" data-i="apply"></button>
+      </div>
+      <div id="diff"></div>
+    </div>
+    <div id="list" class="pane" hidden><input id="search" type="search" data-hint="search" data-tip="search"><div class="rows" id="lines"></div></div>
+    <div id="markers" class="pane" hidden><div class="h"><button data-i="place" data-icon="plus" id="place"></button><button data-i="detect" data-icon="cuts" id="detect"></button></div><div class="rows" id="events"></div></div>
+    <div id="audit" class="pane" hidden><div id="auditSummary"></div><div class="rows" id="findings"></div></div>
+   </section>
+  </div>
+  <section class="timeline">
+   <div class="tools"><b data-i="timeline"></b><button id="undo" data-icon="undo" data-tip="undo"></button><button id="redo" data-icon="redo" data-tip="redo"></button><button data-icon="split" id="split" data-tip="split"></button><button data-icon="merge" id="merge" data-tip="merge"></button><button id="mark" data-icon="flag" data-tip="place"></button><span class="space"></span><button id="zoomOut" data-icon="minus" data-tip="zoomOut"></button><span id="span"></span><button id="zoomIn" data-icon="plus" data-tip="zoomIn"></button><button id="frames" data-tip="fine">1f</button><button id="all" data-i="all"></button></div>
+   <canvas id="strip" tabindex="0" data-tip="timeline"></canvas>
+   <input id="pan" type="range" min="0" max="1000" value="0" data-tip="pan">
+  </section>
+  <section class="commands">
+   <div id="status" role="status" aria-live="polite"></div>
+   <div class="prompt"><button id="cheat" data-icon="terminal" data-tip="guide"></button><input id="cmd" data-hint="example" data-tip="command" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="12000"><button class="primary" id="run" data-icon="enter" data-i="run"></button></div>
+   <div id="suggestions"></div>
+  </section>
+ </div>
+</main>
+<dialog id="dialog"><div class="dialogtitle"><strong id="dtitle"></strong><button id="close" data-icon="close" data-tip="close"></button></div><div id="body"></div></dialog>
+<noscript>请开启 JavaScript。請啟用 JavaScript。Enable JavaScript to open CueShift.</noscript>
+</body>
+</html>

@@ -23,11 +23,28 @@ export function formatTime(ms) {
     + ',' + String(ms % 1000).padStart(3, '0');
 }
 
-function interval(start, end, text) {
+// WebVTT positioning lives on the timing line. Keep only recognized tokens,
+// never arbitrary timing-line suffixes from an imported project.
+export function normalizeCueSettings(value = '') {
+  if (typeof value !== 'string' || /[\r\n]/.test(value)) fail('format');
+  if (!value) return '';
+  return value.split(/[ \t]+/).filter(token => {
+    if (/^(?:vertical:(?:rl|lr)|align:(?:start|center|end|left|right))$/.test(token)) return true;
+    const m = /^(?:line:(?:-?\d+|\d+(?:\.\d+)?%)(?:,(?:start|center|end))?|position:\d+(?:\.\d+)?%(?:,(?:line-left|center|line-right|auto))?|size:\d+(?:\.\d+)?%)$/.test(token);
+    return m && (!token.includes('%') || parseFloat(token.split(':')[1]) <= 100);
+  }).join(' ');
+}
+
+function interval(start, end, text, settings) {
   checkTime(start);
   checkTime(end);
   if (end <= start) fail('duration');
-  return { start, end, text };
+  const result = { start, end, text };
+  if (settings !== undefined) {
+    const position = normalizeCueSettings(settings);
+    if (position) result.settings = position;
+  }
+  return result;
 }
 
 function checkCues(cues) {
@@ -69,9 +86,9 @@ export function shift(cues, ms, from = 1, to = cues?.length) {
   checkCues(cues);
   if (!Number.isInteger(ms)) fail('format');
   if (!Number.isInteger(from) || !Number.isInteger(to) || from < 1 || to > cues.length || from > to) fail('range');
-  return cues.map(({ start, end, text }, i) => {
+  return cues.map(({ start, end, text, settings }, i) => {
     const delta = i >= from - 1 && i < to ? ms : 0;
-    return interval(start + delta, end + delta, text);
+    return interval(start + delta, end + delta, text, settings);
   });
 }
 
@@ -91,7 +108,7 @@ export function drift(cues, firstMs, lastMs) {
     if (n < 0n) fail('bounds');
     return Number((n + span / 2n) / span);
   };
-  return cues.map(({ start, end, text }) => interval(mapTime(start), mapTime(end), text));
+  return cues.map(({ start, end, text, settings }) => interval(mapTime(start), mapTime(end), text, settings));
 }
 
 export function analyze(cues) {
@@ -126,9 +143,10 @@ export function exportSrt(cues) {
 export function exportVtt(cues) {
   checkCues(cues);
   const stamp = ms => formatTime(ms).replace(',', '.');
-  return 'WEBVTT\n\n' + cues.map(({ start, end, text }) =>
-    stamp(start) + ' --> ' + stamp(end) + '\n' + text.replaceAll('-->', '--&gt;')
-  ).join('\n\n') + '\n';
+  return 'WEBVTT\n\n' + cues.map(({ start, end, text, settings }) => {
+    const position = normalizeCueSettings(settings);
+    return stamp(start) + ' --> ' + stamp(end) + (position ? ' ' + position : '') + '\n' + text.replaceAll('-->', '--&gt;');
+  }).join('\n\n') + '\n';
 }
 
 // Parse only the documented command patterns. In English the space
