@@ -1,8 +1,10 @@
-# 对轴 · CueShift 2.0
+# 对轴 · CueShift 2.0.1
 
 **[保存简体中文启动卡](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-07-zh.png) · [看产品演示](https://muyanlabs.com/products/muyan/#cueshift) · [繁體中文](README.hk.md) · [English](README.en.md)**
 
 对轴是 MUYAN 里的字幕工作台。把启动卡发给 AI，就能在同一段对话里看时间轴、精调字幕和导出文件。官网提供产品演示和启动卡，编辑在你的 AI 中进行。
+
+在线对轴满 72 小时后，下次互动时可检查新版。时间不明时按 50 条用户消息检查。完成当前操作后再提醒，回复「现在更新」「稍后提醒」或「跳过此版本」。可说「关闭更新提醒」，也可单发 /检查对轴更新。不会上传字幕或视频。离线包不联网。 [v2.0.1](releases/2.0.1/cueshift.yan.json)
 
 ## 在 AI 里打开对轴
 

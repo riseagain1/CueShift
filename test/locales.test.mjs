@@ -42,3 +42,27 @@ for (const { file, id, language, title, opening, digest } of releases) {
     assert.equal(createHash('sha256').update(bytes).digest('hex'), digest);
   });
 }
+
+for (const {file,id,language} of releases) {
+  test(language + ' has an independent metadata-only update check', () => {
+    const info = JSON.parse(readFileSync(new URL('../updates/' + id + '.json', import.meta.url)));
+    const raw = readFileSync(new URL('../releases/2.0.1/' + file + '.yan.json', import.meta.url));
+    const app = JSON.parse(raw);
+    assert.deepEqual(info, {id, version: '2.0.1', sha256: createHash('sha256').update(raw).digest('hex')});
+    assert.equal(app.id,id);
+    assert.equal(app.version,info.version);
+    assert.equal(app.language,language);
+    const text = app.entry.instructions;
+    assert.doesNotMatch(text, /muyanlabs\.com\/cueshift/);
+    for (const token of ['https://raw.githubusercontent.com/riseagain1/CueShift/main/updates/' + id + '.json',
+                          '/main/releases/V/' + file + '.yan.json', '72', '50', 'sha256', '/undo', '/export']) {
+      assert.ok(text.includes(token),token);
+    }
+    const labels = {
+      'zh-Hans': ['/检查对轴更新','/更新对轴','稍后提醒','跳过此版本','关闭更新提醒','恢复更新提醒','离线'],
+      'zh-Hant-HK': ['/檢查對軸更新','/更新對軸','稍後提醒','略過此版本','關閉更新提醒','恢復更新提醒','離線'],
+      en: ['/CheckCueShift','/UpdateCueShift','Remind me later','Skip this version','Turn off update reminders','Resume update reminders','offline']
+    };
+    for (const label of labels[language]) assert.ok(text.includes(label),label);
+  });
+}

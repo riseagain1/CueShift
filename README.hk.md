@@ -1,8 +1,10 @@
-# 對軸 · CueShift 2.0
+# 對軸 · CueShift 2.0.1
 
 **[儲存繁體中文啟動卡](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-07-hk.png) · [觀看產品示範](https://muyanlabs.com/hk/products/muyan/#cueshift) · [简体中文](README.md) · [English](README.en.md)**
 
 對軸是 MUYAN 裏的字幕工作台。將啟動卡傳給 AI，就能在同一段對話中查看時間軸、微調字幕和匯出檔案。官網提供產品示範和啟動卡，編輯在你的 AI 裏進行。
+
+網上版在 72 小時後的下次互動檢查更新，沒有可靠時間則按 50 則用戶訊息檢查。完成目前操作後才提示，可回覆「立即更新」「稍後提醒」或「略過此版本」。可說「關閉更新提醒」，亦可傳送 /檢查對軸更新。不會上載字幕或影片。離線套件不連線。 [v2.0.1](releases/2.0.1/cueshift-hk.yan.json)
 
 ## 在 AI 裏開啟對軸
 

@@ -1,8 +1,10 @@
-# CueShift 2.0
+# CueShift 2.0.1
 
 **[Save the English launch card](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-07-en.png) · [See the demo](https://muyanlabs.com/en/products/muyan/#cueshift) · [简体中文](README.md) · [繁體中文](README.hk.md)**
 
 CueShift is a MUYAN subtitle workbench. Send the launch card to your AI, then inspect the timeline, adjust captions and export subtitles in the same chat. The website hosts the demo and card.
+
+In an online chat, CueShift can check at the next interaction after 72 hours, or after 50 user messages without a reliable clock. After a completed edit, reply “Update now”, “Remind me later” or “Skip this version”. You can turn off update reminders or send /CheckCueShift. No captions or video are sent. Offline bundles stay offline. [v2.0.1](releases/2.0.1/cueshift-en.yan.json)
 
 ## Open CueShift in your AI
 
