@@ -1,4 +1,4 @@
-# 对轴 · CueShift 2.0.1
+# 对轴 · CueShift 2.1.0
 
 **[保存简体中文启动卡](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-07-zh.png) · [看产品演示](https://muyanlabs.com/products/muyan/#cueshift) · [繁體中文](README.hk.md) · [English](README.en.md)**
 
@@ -81,3 +81,7 @@ node --test
 [接口与输入约定](docs/engine.md) · [MUYAN 入口协议](https://github.com/riseagain1/MUYAN/blob/main/docs/entry.md) · [应用格式](https://github.com/riseagain1/MUYAN/blob/main/docs/yan-0.1.md)
 
 对轴是 [Muyan Labs](https://muyanlabs.com/) 的 MUYAN 应用。参考实现、测试、示例和开发文档采用 [MIT 许可](LICENSE)。已发布的应用原件保留原有条款。品牌、商标和卡面美术不在授权范围内。
+
+## CueShift v2.1.0 · Build 2.0.2
+
+公开版只供显示。正常界面显示短版，手查完整公开版，详情才列 Build。version 仍是构建号，升级、比较、确认、存档和固定地址只用构建号。公开版相同只在手查时报维护更新，勿打扰正在使用的应用。只有本人单发 /检查更新 和 /确认升级 才分别查询和升级。
