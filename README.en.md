@@ -82,6 +82,6 @@ The [original card](https://raw.githubusercontent.com/riseagain1/CueShift/main/c
 
 CueShift is a MUYAN app by [Muyan Labs](https://muyanlabs.com/). The implementation, tests, examples and development documentation are [MIT licensed](LICENSE). Previously released app files retain their original terms. No rights to branding, trademarks or card artwork are granted.
 
-## CueShift v2.1.0 · Build 2.0.2
+## CueShift v2.1.0 · Build 2.0.3
 
 Show the short release label normally, the full public version on check and Build only in details. Keep version for build order, consent, pins and save identity. Same-label maintenance is manual only. Route isolated /check-update and /confirm-upgrade separately. Never interrupt play or work.
