@@ -46,13 +46,14 @@ for (const { file, id, language, title, opening, digest } of releases) {
 for (const {file,id,language} of releases) {
   test(language + ' has an independent metadata-only update check', () => {
     const info = JSON.parse(readFileSync(new URL('../updates/' + id + '.json', import.meta.url)));
-    const raw = readFileSync(new URL('../releases/2.0.1/' + file + '.yan.json', import.meta.url));
+    const raw = readFileSync(new URL('../releases/2.0.2/' + file + '.yan.json', import.meta.url));
     const app = JSON.parse(raw);
-    assert.deepEqual(info, {id, version: '2.0.1', sha256: createHash('sha256').update(raw).digest('hex')});
+    assert.deepEqual(info, {id, version: '2.0.2', sha256: createHash('sha256').update(raw).digest('hex')});
     assert.equal(app.id,id);
     assert.equal(app.version,info.version);
     assert.equal(app.language,language);
     const text = app.entry.instructions;
+    assert.ok(text.startsWith('MUYAN-RELEASE/1 2.1.0\n'));
     assert.doesNotMatch(text, /muyanlabs\.com\/cueshift/);
     for (const token of ['https://raw.githubusercontent.com/riseagain1/CueShift/main/updates/' + id + '.json',
                           '/main/releases/V/' + file + '.yan.json', '72', '50', 'sha256', '/undo', '/export']) {

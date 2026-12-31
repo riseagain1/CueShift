@@ -1,4 +1,4 @@
-# CueShift 2.0.1
+# CueShift 2.1.0
 
 **[Save the English launch card](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-07-en.png) · [See the demo](https://muyanlabs.com/en/products/muyan/#cueshift) · [简体中文](README.md) · [繁體中文](README.hk.md)**
 
@@ -81,3 +81,7 @@ The [original card](https://raw.githubusercontent.com/riseagain1/CueShift/main/c
 [API and formats](docs/engine.md) · [MUYAN entry](https://github.com/riseagain1/MUYAN/blob/main/docs/entry.md) · [App format](https://github.com/riseagain1/MUYAN/blob/main/docs/yan-0.1.md)
 
 CueShift is a MUYAN app by [Muyan Labs](https://muyanlabs.com/). The implementation, tests, examples and development documentation are [MIT licensed](LICENSE). Previously released app files retain their original terms. No rights to branding, trademarks or card artwork are granted.
+
+## CueShift v2.1.0 · Build 2.0.2
+
+Show the short release label normally, the full public version on check and Build only in details. Keep version for build order, consent, pins and save identity. Same-label maintenance is manual only. Route isolated /check-update and /confirm-upgrade separately. Never interrupt play or work.

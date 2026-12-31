@@ -1,4 +1,4 @@
-# 對軸 · CueShift 2.0.1
+# 對軸 · CueShift 2.1.0
 
 **[儲存繁體中文啟動卡](https://raw.githubusercontent.com/riseagain1/CueShift/main/cards/cueshift-07-hk.png) · [觀看產品示範](https://muyanlabs.com/hk/products/muyan/#cueshift) · [简体中文](README.md) · [English](README.en.md)**
 
@@ -81,3 +81,7 @@ node --test
 [介面與輸入格式](docs/engine.md) · [MUYAN 入口協議](https://github.com/riseagain1/MUYAN/blob/main/docs/entry.md) · [應用程式格式](https://github.com/riseagain1/MUYAN/blob/main/docs/yan-0.1.md)
 
 「對軸」是 [Muyan Labs](https://muyanlabs.com/) 製作的 MUYAN 應用程式。參考實作、測試、範例及開發文件採用 [MIT 授權條款](LICENSE)。已發佈的應用程式原檔沿用原有條款。品牌、商標及卡面美術不在授權範圍內。
+
+## CueShift v2.1.0 · Build 2.0.2
+
+公開版本只供顯示。平日顯示短版，手動查完整公開版，詳情才列 Build。version 仍是構建號，升級、比較、確認、存檔及固定網址只用構建號。同公開版只在手動檢查時列維護更新。只按用戶單獨傳送的 /檢查更新 和 /確認升級 分別查詢及升級。
