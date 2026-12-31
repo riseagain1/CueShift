@@ -1,6 +1,6 @@
 {
   "name": "cueshift",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "publicVersion": "2.1.0",
   "private": true,
   "description": "Local multi-track subtitle timeline, media reader and CueShift app for MUYAN",
